@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zano QR Generator</title>
+<style>
+body{margin:0;background:#1a1a2e;color:#eee;font-family:system-ui;padding:20px;text-align:center}
+h1{color:#e94560}
+input{width:90%;max-width:400px;padding:14px;border-radius:10px;border:1px solid #444;background:#16213e;color:#fff;margin:10px 0}
+button{padding:12px 30px;background:#e94560;color:#fff;border:none;border-radius:10px;cursor:pointer}
+#qr{margin:20px auto;background:#fff;padding:10px;display:inline-block;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>Zano QR Generator</h1>
+<input id="text" placeholder="Address or @alias">
+<br><button onclick="make()">Generate QR</button>
+<div id="qr"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function make(){
+  const t = document.getElementById('text').value.trim();
+  if(!t) return;
+  document.getElementById('qr').innerHTML='';
+  new QRCode(document.getElementById('qr'), {text:t, width:200, height:200});
+}
+</script>
+</body>
+</html>

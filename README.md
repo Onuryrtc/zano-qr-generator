@@ -1,2 +1,3 @@
-# zano-qr-generator
-Simple QR code generator for Zano addresses and aliases.
+# Zano QR Generator
+
+Generate QR codes for Zano addresses or aliases.
